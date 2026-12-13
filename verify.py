@@ -18,4 +18,4 @@ print('Site payload',sum(p.stat().st_size for p in (root/'studio').iterdir()))
 
 for p in root.rglob('*.html'):
     assert not re.search('[ぁ-ヿ一-鿿]',p.read_text()),p
-    assert 'developer.inquiry.5724@gmail.com' not in p.read_text()
+    assert set(re.findall(r"[\w.+-]+@[\w.-]+\.[a-z]+",p.read_text(),re.I)) <= {"support@sorunio.com"},p

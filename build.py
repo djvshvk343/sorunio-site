@@ -8,7 +8,7 @@ if legacy.is_dir():
     shutil.copytree(legacy,out,dirs_exist_ok=True,ignore=shutil.ignore_patterns(".git","README.md"))
     for f in out.rglob("*"):
         if f.suffix in (".html",".txt",".xml"):
-            f.write_text(f.read_text().replace("developer.inquiry.5724@gmail.com","support@sorunio.com").replace("https://djvshvk343.github.io/photossd-support/","https://www.sorunio.com/").replace("/photossd-support/","/"))
+            f.write_text(re.sub(r"[\w.+-]+@(?:gmail\.com|sorunio\.com)", "support@sorunio.com", f.read_text(), flags=re.I).replace("https://djvshvk343.github.io/photossd-support/","https://www.sorunio.com/").replace("/photossd-support/","/"))
     for locale in ("ja","en"):
         for f in (out/locale).rglob("*.html"):
             dest="/"+str(f.relative_to(out/locale))
@@ -72,7 +72,7 @@ info('support.html','Support','<h1>App support</h1>'+''.join(f'<p><a href="@{a["
 info('mukario/support.html','MUKARIO Support',Path('game-support.html').read_text())
 info('privacy.html','Privacy Policy',Path('photo-policy.html').read_text().replace('<article class="prose">','<article><a href="@mukario/support.html#privacy">MUKARIO Privacy Policy ↗</a>'))
 info('terms.html','Terms of Use','<h1>Terms of Use</h1><p>Use this site to explore our apps and get support. Please ask before reusing our artwork or brand assets.</p><p>Check each App Store listing for availability, compatibility and applicable license terms. External services have their own terms.</p><a href="@contact.html">Questions? Contact us.</a>')
-info('contact.html','Contact','<h1>Say hello.</h1><p>For app support, tell us which app you use, your device model, system version and what happened. Please leave out passwords and private photos.</p><a href="mailto:support@sorunio.com">support@sorunio.com ↗</a><h2>MUKARIO</h2><a href="mailto:mukario@sorunio.com">mukario@sorunio.com ↗</a>')
+info('contact.html','Contact','<h1>Say hello.</h1><p>For app support, tell us which app you use, your device model, system version and what happened. Please leave out passwords and private photos.</p><a href="mailto:support@sorunio.com">support@sorunio.com ↗</a>')
 info('404.html','Page not found','<h1>Page not found.</h1><a href="/index.html">Back to SORUNIO →</a>')
 (out/'404.html').write_text((out/'404.html').read_text().replace('href="','href="/').replace('href="/https','href="https').replace('href="//index','href="/index').replace('href="/#main','href="#main').replace('src="studio','src="/studio'))
 sitemap=out/'sitemap.xml'
