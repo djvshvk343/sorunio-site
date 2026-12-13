@@ -63,7 +63,11 @@ icons={'YouTube':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor
 for a in apps:
     name=a['name']; k=a['id']
     steps=''.join(f'<li>{x}</li>' for x in a['points'])
-    screens=''.join(img(x,name+' on '+device) for x,device in zip(a['screens'],['iPhone','iPad']))
+    if k == 'mukario':
+        screens = ('<img src="@studio/mukario-rooftop.jpg" alt="MUKARIO on iPhone: Fizz laughing on the rooftop" loading="lazy">'
+                   '<img src="@studio/mukario-gym.jpg" alt="MUKARIO on iPad: Sunny in the gym" loading="lazy">')
+    else:
+        screens=''.join(img(x,name+' on '+device) for x,device in zip(a['screens'],['iPhone','iPad']))
     social=''.join(f'<a class="contact" data-event="social" href="{v}" rel="noopener noreferrer">{icons.get(n,"")}{n} ↗</a>' for n,v in a['social'].items())
     if social:social="<h2>Let's stay connected.</h2><p>Follow us for fresh ideas, new apps and more.</p>"+social
     clips=''.join(f'<a class="clip" data-event="play_link" rel="noreferrer" href="{v["url"]}"><span>▶</span><strong>{escape(v["title"])}</strong> Watch on Instagram ↗</a>' for v in a['videos'])
