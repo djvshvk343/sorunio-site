@@ -1,0 +1,21 @@
+from pathlib import Path
+import re,json,base64,mimetypes
+root=Path('_site')
+files=[p for p in root.rglob('*.html') if p.relative_to(root).as_posix() in ['index.html','support.html','privacy.html','terms.html','contact.html','404.html','photossd/index.html','mukario/index.html','photossd/support.html','mukario/support.html']]
+assert len(files)==10
+for p in files:
+ s=p.read_text()
+ assert not re.search('[ぁ-ヿ一-鿿]',s),p
+ assert '<html lang="en">' in s and '<h1>' in s and 'og:image' in s,p
+ json.loads(s.split('application/ld+json">')[1].split('</script>')[0])
+ for link in re.findall('(?:href|src)="([^"]+)"',s):
+  if link.startswith(('https:', 'mailto:','#')):continue
+  target=link.split('#')[0]
+  file=(root/target[1:] if target.startswith('/') else p.parent/target)
+  assert file.is_file(),(p,file)
+ print(p,len(s))
+print('Site payload',sum(p.stat().st_size for p in (root/'studio').iterdir()))
+
+for p in root.rglob('*.html'):
+    assert not re.search('[ぁ-ヿ一-鿿]',p.read_text()),p
+    assert 'developer.inquiry.5724@gmail.com' not in p.read_text()
