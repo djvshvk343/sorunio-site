@@ -23,6 +23,8 @@ else:
 apps=sorted([a for a in json.load(open('catalog.json')) if a['published']],key=lambda a:a['order'])
 base='https://www.sorunio.com/'
 pages=[]
+# Public Web Analytics site identifier, not a management credential.
+analytics='<script type="module">if(location.hostname===\'www.sorunio.com\' && navigator.doNotTrack!==\'1\' && navigator.globalPrivacyControl!==true){const beacon=document.createElement(\'script\');beacon.type=\'module\';beacon.dataset.cfBeacon=JSON.stringify({token:\'0e908fa2695643f88c118cd3b184982b\'});beacon.src=\'https://static.cloudflareinsights.com/beacon.min.js\';document.body.appendChild(beacon)}</script>'
 brand='<a class="brand" href="@index.html"><span>●</span> SORUNIO</a>'
 nav='<a href="@index.html#apps">Apps</a><a href="@index.html#about">About</a><a href="@support.html">Support</a><a class="contact" href="@contact.html">Contact <span>↗</span></a>'
 def page(path,title,desc,body,a=None):
@@ -32,7 +34,7 @@ def page(path,title,desc,body,a=None):
     if a:meta.update({'@type':'MobileApplication','name':a['name'],'operatingSystem':'iOS, iPadOS','downloadUrl':a['store'],'applicationCategory':a['category']+'Application'})
     html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="google-site-verification" content="eNs2dbOOphXWMgevdtfa7IP_ntMHbtro7x7PGZ-wGJ4"><title>{title} | SORUNIO</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title} | SORUNIO"><meta property="og:description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}studio/{a['id'] if a else 'studio'}.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="@studio/dot.svg"><link rel="stylesheet" href="@studio/main.css"><script type="application/ld+json">{json.dumps(meta)}</script><script defer src="@studio/ui.js"></script></head>
 <body data-app="{a['id'] if a else 'studio'}"><a class="skip" href="#main">Skip to content</a><header>{brand}<button aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu">{nav}</nav></header><main id="main">{body}</main>
-<footer>{brand}<nav>{nav}<a href="@privacy.html">Privacy Policy</a><a href="@terms.html">Terms of Use</a></nav><small>Copyright © 2026 SORUNIO</small></footer></body></html>"""
+<footer>{brand}<nav>{nav}<a href="@privacy.html">Privacy Policy</a><a href="@terms.html">Terms of Use</a></nav><small>Copyright © 2026 SORUNIO</small></footer>{analytics}</body></html>"""
     target=out/path
     target.parent.mkdir(exist_ok=True,parents=True)
     target.write_text(html.replace('="@','="'+'../'*path.count('/')))
@@ -81,3 +83,9 @@ for p in pages[:-1]:
     loc=base+p.replace('index.html','')
     if '<loc>'+loc+'</loc>' not in xml:xml=xml.replace('</urlset>','<url><loc>'+loc+'</loc></url></urlset>')
 sitemap.write_text(xml)
+
+# Apply the same analytics and privacy preferences to existing English guides.
+for guide in (out/'guides').rglob('*.html'):
+    text=guide.read_text()
+    if 'beacon.min.js' not in text:
+        guide.write_text(text.replace('</body>',analytics+'</body>'))
