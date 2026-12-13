@@ -46,7 +46,7 @@ def campaign(a,detail=False):
     elif a['art']=='fun':
         art=phone+img('boss','The boss','boss')+img('laugh','A laughing character','laugh')
     else:art=img(a['art'],name,'custom')
-    action='' if detail else f'<a class="cta" href="@{k}/index.html">Discover {name} <span>↗</span></a>'
+    action='' if detail else f'<a class="cta" href="@{k}/">Discover {name} <span>↗</span></a>'
     store=f'<a class="store" data-event="store" data-id="{k}" href="{a["store"]}"><img referrerpolicy="no-referrer" loading="lazy" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store"></a>'
     headline=a['headline'].replace('|','<br>')
     return f"""<section style="--paper:{a['color']}" class="campaign {a['art']}"><div><div class="identity">{img(a['icon'])}<div>{name}<small>{a['category']}</small></div></div><{tag}>{headline}</{tag}><p>{a['copy']}</p><div class="actions">{action}{store}</div></div><div class="art">{art}</div></section>"""
@@ -63,15 +63,23 @@ for a in apps:
     if social:social="<h2>Let's stay connected.</h2><p>Follow us for fresh ideas, new apps and more.</p>"+social
     clips=''.join(f'<a class="clip" data-event="play_link" rel="noreferrer" href="{v["url"]}"><span>▶</span><strong>{escape(v["title"])}</strong> Watch on Instagram ↗</a>' for v in a['videos'])
     if clips:clips='<h2>Watch the reels.</h2>'+clips
-    page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small><h2>See it in action.</h2><div class="gallery">{screens}</div><ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support.html">{name} Support ↗</a>{social}</section>',a)
+    page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small><h2>See it in action.</h2><div class="gallery">{screens}</div><ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support/">{name} Support ↗</a><p><a href="@{k}/privacy/">Privacy Policy</a> · <a href="mailto:support@sorunio.com">Contact support</a></p>{social}</section>',a)
 def info(path,title,body):
     page(path,title,title+' for SORUNIO apps and services.',f'<div class="prose">{body}</div>')
 help='<h1>PhotoSSD Support</h1><h2>Can’t find your library?</h2><p>Check that your SSD appears in Files. Choose the .photoslibrary package on the drive. If the drive keeps disconnecting, check the cable and power supply.</p><a href="@guides/index.html">PhotoSSD guides ↗</a><p><a href="@contact.html">Contact support</a> · <a href="@privacy.html">Privacy Policy</a></p>'
 info('photossd/support.html','PhotoSSD Support',help)
-info('support.html','Support','<h1>App support</h1>'+''.join(f'<p><a href="@{a["id"]}/support.html">{a["name"]} Support ↗</a></p>' for a in apps)+'<p><a href="@contact.html">Contact us</a></p>')
+info('support.html','Support','<h1>App support</h1>'+''.join(f'<p><a href="@{a["id"]}/support/">{a["name"]} Support ↗</a></p>' for a in apps)+'<p><a href="@contact.html">Contact us</a></p>')
 info('mukario/support.html','MUKARIO Support',Path('game-support.html').read_text())
-info('privacy.html','Privacy Policy',Path('photo-policy.html').read_text().replace('<article class="prose">','<article><a href="@mukario/support.html#privacy">MUKARIO Privacy Policy ↗</a>'))
-info('terms.html','Terms of Use','<h1>Terms of Use</h1><p>Use this site to explore our apps and get support. Please ask before reusing our artwork or brand assets.</p><p>Check each App Store listing for availability, compatibility and applicable license terms. External services have their own terms.</p><a href="@contact.html">Questions? Contact us.</a>')
+info('privacy.html','Privacy Policy',Path('photo-policy.html').read_text().replace('<article class="prose">','<article><a href="@mukario/privacy/">MUKARIO Privacy Policy ↗</a>'))
+game,policy=Path('game-support.html').read_text().split('<h2 id="privacy">Privacy Policy</h2>')
+for slug,label,guide,notice in [
+    ('mukario','MUKARIO',game,'<h1>MUKARIO Privacy Policy</h1>'+policy),
+    ('photossd','PhotoSSD',help.split('<p><a href="@contact.html">')[0],Path('photo-policy.html').read_text().replace('href="support.html"','href="@photossd/support/"'))
+]:
+    home=f'<p><a href="@{slug}/">{label}</a> · <a href="mailto:support@sorunio.com">Email support</a></p>'
+    info(slug+'/support/index.html',label+' Support',guide+f'<p><a href="@{slug}/privacy/">Privacy Policy</a></p>'+home)
+    info(slug+'/privacy/index.html',label+' Privacy Policy',notice+home)
+info('terms.html' ,'Terms of Use','<h1>Terms of Use</h1><p>Use this site to explore our apps and get support. Please ask before reusing our artwork or brand assets.</p><p>Check each App Store listing for availability, compatibility and applicable license terms. External services have their own terms.</p><a href="@contact.html">Questions? Contact us.</a>')
 info('contact.html','Contact','<h1>Say hello.</h1><p>For app support, tell us which app you use, your device model, system version and what happened. Please leave out passwords and private photos.</p><a href="mailto:support@sorunio.com">support@sorunio.com ↗</a>')
 info('404.html','Page not found','<h1>Page not found.</h1><a href="/index.html">Back to SORUNIO →</a>')
 (out/'404.html').write_text((out/'404.html').read_text().replace('href="','href="/').replace('href="/https','href="https').replace('href="//index','href="/index').replace('href="/#main','href="#main').replace('src="studio','src="/studio'))
