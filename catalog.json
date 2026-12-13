@@ -1,0 +1,70 @@
+[
+  {
+    "name": "PhotoSSD",
+    "id": "photossd",
+    "published": true,
+    "order": 1,
+    "color": "#D9E9FF",
+    "category": "Photography",
+    "headline": "Your Memories.|Your Freedom.",
+    "copy": "Open your Mac Photos library straight from an external SSD. Browse photos and videos on iPhone or iPad without copying the entire library.",
+    "store": "https://apps.apple.com/app/id6810257487",
+    "icon": "photossd",
+    "art": "drive",
+    "screens": [
+      "phone",
+      "tablet"
+    ],
+    "points": [
+      "Connect a compatible SSD with your Apple Photos library.",
+      "Choose the library in Files and browse by media type.",
+      "Open a favorite full screen or save a copy to Photos."
+    ],
+    "social": {
+      "Instagram": "https://www.instagram.com/photossd_app/",
+      "X": "https://x.com/photossd_app"
+    },
+    "videos": [
+      {
+        "url": "https://www.instagram.com/photossd_app/reel/Dg17pncxZJ1/",
+        "title": "Your originals, untouched"
+      },
+      {
+        "url": "https://www.instagram.com/photossd_app/reel/Dg120VFR9Uy/",
+        "title": "He found his baby photos"
+      }
+    ]
+  },
+  {
+    "name": "MUKARIO",
+    "id": "mukario",
+    "published": true,
+    "order": 2,
+    "color": "#FFC75B",
+    "category": "Entertainment",
+    "headline": "Turn Stress|into Laughter!",
+    "copy": "Pick a character, choose a stage and tap to see what happens. A quick comedy break for your iPhone or iPad, even when you\u2019re offline.",
+    "store": "https://apps.apple.com/app/id6845480909",
+    "icon": "mukario",
+    "art": "fun",
+    "screens": [
+      "game",
+      "stage"
+    ],
+    "points": [
+      "Choose a familiar face from the cast.",
+      "Try a new stage and watch for a different reaction.",
+      "Tap your score and confirm to start fresh."
+    ],
+    "social": {
+      "Instagram": "https://www.instagram.com/mukario/",
+      "X": "https://x.com/mukario_app"
+    },
+    "videos": [
+      {
+        "url": "https://www.instagram.com/mukario/reel/Dg2FwCqxIAK/",
+        "title": "Turn Stress into Laughter!"
+      }
+    ]
+  }
+]
