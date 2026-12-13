@@ -33,6 +33,11 @@ def page(path,title,desc,body,a=None):
     html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="google-site-verification" content="eNs2dbOOphXWMgevdtfa7IP_ntMHbtro7x7PGZ-wGJ4"><title>{title} | SORUNIO</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title} | SORUNIO"><meta property="og:description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}studio/{a['id'] if a else 'studio'}.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="@studio/dot.svg"><link rel="stylesheet" href="@studio/main.css"><script type="application/ld+json">{json.dumps(meta)}</script><script defer src="@studio/ui.js"></script></head>
 <body data-app="{a['id'] if a else 'studio'}"><a class="skip" href="#main">Skip to content</a><header>{brand}<button aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu">{nav}</nav></header><main id="main">{body}</main>
 <footer>{brand}<nav>{nav}<a href="@privacy.html">Privacy Policy</a><a href="@terms.html">Terms of Use</a></nav><small>Copyright © 2026 SORUNIO</small></footer></body></html>"""
+    # Use app-specific support and privacy links throughout product navigation.
+    section = path.partition('/')[0]
+    if section in {app['id'] for app in apps}:
+        for kind in ('support', 'privacy'):
+            html = html.replace(f'href="@{kind}.html"', f'href="@{section}/{kind}/"')
     target=out/path
     target.parent.mkdir(exist_ok=True,parents=True)
     target.write_text(html.replace('="@','="'+'../'*path.count('/')))
@@ -51,7 +56,7 @@ def campaign(a,detail=False):
     headline=a['headline'].replace('|','<br>')
     return f"""<section style="--paper:{a['color']}" class="campaign {a['art']}"><div><div class="identity">{img(a['icon'])}<div>{name}<small>{a['category']}</small></div></div><{tag}>{headline}</{tag}><p>{a['copy']}</p><div class="actions">{action}{store}</div></div><div class="art">{art}</div></section>"""
 hero="""<section class="hero"><div><small><i></i>Independent Digital Studio</small><h1>CREATE.<br><em>EXPLORE.</em></h1><p>Ideas that make everyday life better.</p><a class="cta" href="#apps">Explore Our Apps <span>↓</span></a></div><img src="@studio/orbit.svg" width="660" height="600" alt="A smiling blue planet in orange sneakers waving as it runs"></section>"""
-band='<div id="apps"><b>Our apps</b><span>✳</span> '+ ' <span>✳</span> '.join(f'<a href="@{a["id"]}/index.html">{a["name"]} ↗</a>' for a in apps)+'</div>'
+band='<div id="apps"><b>Our apps</b><span>✳</span> '+ ' <span>✳</span> '.join(f'<a href="@{a["id"]}/">{a["name"]} ↗</a>' for a in apps)+'</div>'
 about="""<section id="about"><small>About us</small><h2>Imagination meets<br>technology<span>.</span></h2><p>We create digital experiences that bring fresh ideas, creativity, and enjoyment to everyday life.</p><a class="cta" href="@contact.html">Contact us ↗</a></section>"""
 page('index.html','Create. Explore.','Independent digital studio. Discover PhotoSSD and MUKARIO for iPhone and iPad.',hero+band+''.join(map(campaign,apps))+about)
 icons={'YouTube':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12z"/></svg>','Instagram':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/></svg>','X':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'}
