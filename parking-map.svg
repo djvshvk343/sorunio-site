@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 620">
+<title>Tokyo parking concept illustration</title>
+<defs><clipPath id="screen"><rect x="70" y="35" width="320" height="550" rx="32"/></clipPath><g id="pin"><path d="M0 24C-35-14-20-40 0-40S35-14 0 24" fill="#2449e9" stroke="#171717" stroke-width="3"/><text y="-10" text-anchor="middle" fill="white" font-family="Arial" font-size="24" font-weight="bold">P</text></g></defs>
+<rect x="59" y="24" width="348" height="582" rx="46" fill="#171717" opacity=".18"/>
+<rect x="51" y="14" width="348" height="582" rx="46" fill="#171717"/>
+<g clip-path="url(#screen)">
+<path fill="#f3eedf" d="M70 35h320v550H70z"/>
+<path fill="#d9fa65" d="M85 80h90v120H85zM270 370h110v150H270z"/>
+<path d="M330 20Q190 180 300 320T230 620" fill="none" stroke="#a8d4fa" stroke-width="40"/>
+<g fill="none" stroke="#fff" stroke-width="23"><path d="M50 250L420 130M50 430L420 310M165 20L350 610M40 560L420 450"/></g>
+<g fill="none" stroke="#ff642f" stroke-width="6" stroke-dasharray="10 8"><path d="M90 267L210 228M240 365L370 323M122 440L151 537"/></g>
+<use href="#pin" x="140" y="220"/><use href="#pin" x="290" y="300"/><use href="#pin" x="210" y="460"/>
+<rect x="158" y="45" width="144" height="24" rx="12" fill="#171717"/>
+<rect x="104" y="535" width="252" height="30" rx="15" fill="#fff"/>
+<text x="230" y="555" text-anchor="middle" font-family="Arial" font-size="13" fill="#171717">TOKYO / PARKING CONCEPT</text>
+</g></svg>

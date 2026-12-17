@@ -12,3 +12,9 @@ h1,h2{margin:.27em 0;font:bold 5.95vw/.94 'Helvetica Neue',Arial,sans-serif;lett
 @media(prefers-reduced-motion:reduce){*,:before,:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 .contact svg{width:20px;height:20px}.clip{display:flex;align-items:center;gap:16px;border-top:1px solid;padding:25px 0;font-size:clamp(13px,1.3vw,18px)}.clip strong{margin-right:auto;font-size:clamp(18px,2vw,30px);letter-spacing:-.035em}.clip span{flex:none;display:grid;place-items:center;border-radius:50%;width:48px;height:48px;background:var(--lime);color:#171717}.clip:hover span{background:var(--blue);color:white}.details>.cta{margin-top:32px}.hero h1{letter-spacing:-.038em}.hero>img{margin-left:-3%}@media(max-width:760px){.hero>img{margin-inline:auto}}
+.store-pending{display:inline-flex;align-items:center;min-height:50px;padding:12px 20px;border:1.5px solid var(--blue);border-radius:99px;color:var(--blue);font-weight:600}
+.parking-map{width:72%;left:14%;top:0;transform:rotate(-8deg)}
+.parking-icon{width:25%;right:1%;bottom:9%;border:3px solid #171717;border-radius:23%;box-shadow:0 12px 24px #0c1f5e33;transform:rotate(12deg)}
+.parking .art:before{background:var(--lime)}
+.gallery img[src$="parking-map.svg"]{max-width:100%;object-fit:contain;border-radius:0}
+@media(max-width:760px){#apps{flex-wrap:wrap;gap:12px;justify-content:center}#apps b{flex-basis:100%;text-align:center}.store-pending{min-height:44px;font-size:14px}}

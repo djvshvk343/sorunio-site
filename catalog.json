@@ -80,7 +80,7 @@
     "copy": "Find parking-meter road segments across Tokyo, see when you can park and spot nearby no-parking zones on the map. Set a timer before your time runs out.",
     "store": "",
     "icon": "parkinglive",
-    "art": "parkinglive-art",
+    "art": "parking",
     "screens": [],
     "points": [
       "Search by start time and length of stay to see segments that fit.",

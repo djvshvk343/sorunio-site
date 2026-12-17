@@ -55,13 +55,15 @@ def campaign(a,detail=False):
         art=img('tablet','PhotoSSD on iPad','pad')+phone+'<div class="ssd">SSD</div>'
     elif a['art']=='fun':
         art=phone+img('boss','The boss','boss')+img('laugh','A laughing character','laugh')
+    elif a['art']=='parking':
+        art='<img class="parking-map" src="@studio/parking-map.svg" alt="Illustrated Tokyo street map with parking pins and restriction lines; not an app screenshot">'+img(a['icon'],'Parking Live app icon','parking-icon')
     else:art=img(a['art'],name,'custom')
     action='' if detail else f'<a class="cta" href="@{k}/">Discover {name} <span>↗</span></a>'
     store=f'<a class="store" data-event="store" data-id="{k}" href="{a["store"]}"><img referrerpolicy="no-referrer" loading="lazy" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store"></a>'
-    if not a['store']:store='<span class="store">Coming soon to the App Store</span>'
+    if not a['store']:store='<span class="store store-pending">Coming soon to the App Store</span>'
     headline=a['headline'].replace('|','<br>')
     return f"""<section style="--paper:{a['color']}" class="campaign {a['art']}"><div><div class="identity">{img(a['icon'])}<div>{name}<small>{a['category']}</small></div></div><{tag}>{headline}</{tag}><p>{a['copy']}</p><div class="actions">{action}{store}</div></div><div class="art">{art}</div></section>"""
-hero="""<section class="hero"><div><small><i></i>Independent Digital Studio</small><h1>CREATE.<br><em>EXPLORE.</em></h1><p>Ideas that make everyday life better.</p><a class="cta" href="#apps">Explore Our Apps <span>↓</span></a></div><img src="@studio/orbit.svg" width="660" height="600" alt="A smiling blue planet in orange sneakers waving as it runs"></section>"""
+hero="""<section class="hero"><div><small><i></i>Independent Digital Studio</small><h1>CREATE.<br><em>EXPLORE.</em></h1><p>PhotoSSD, MUKARIO and Parking Live.<br>Ideas that make everyday life better.</p><a class="cta" href="#apps">Explore Our Apps <span>↓</span></a></div><img src="@studio/orbit.svg" width="660" height="600" alt="A smiling blue planet in orange sneakers waving as it runs"></section>"""
 band='<div id="apps"><b>Our apps</b><span>✳</span> '+ ' <span>✳</span> '.join(f'<a href="@{a["id"]}/">{a["name"]} ↗</a>' for a in apps)+'</div>'
 about="""<section id="about"><small>About us</small><h2>Imagination meets<br>technology<span>.</span></h2><p>We create digital experiences that bring fresh ideas, creativity, and enjoyment to everyday life.</p><a class="cta" href="@contact.html">Contact us ↗</a></section>"""
 page('index.html','Create. Explore.','Independent digital studio. Discover PhotoSSD, MUKARIO and Parking Live for iPhone and iPad.',hero+band+''.join(map(campaign,apps))+about)
@@ -72,14 +74,17 @@ for a in apps:
     if k == 'mukario':
         screens = ('<img src="@studio/mukario-rooftop.jpg" alt="MUKARIO on iPhone: Fizz laughing on the rooftop" loading="lazy">'
                    '<img src="@studio/mukario-gym.jpg" alt="MUKARIO on iPad: Sunny in the gym" loading="lazy">')
+    elif k == 'parkinglive':
+        screens='<img src="@studio/parking-map.svg" alt="Concept illustration of parking pins and restriction lines; not an app screenshot" loading="lazy">'
     else:
         screens=''.join(img(x,name+' on '+device) for x,device in zip(a['screens'],['iPhone','iPad']))
+    gallery_heading = '<h2>Plan your next stop.</h2><p>Concept illustration. App screenshots are coming soon.</p>' if k == 'parkinglive' else '<h2>See it in action.</h2>'
     social=''.join(f'<a class="contact" data-event="social" href="{v}" rel="noopener noreferrer">{icons.get(n,"")}{n} ↗</a>' for n,v in a['social'].items())
     if social:social="<h2>Let's stay connected.</h2><p>Follow us for fresh ideas, new apps and more.</p>"+social
     clips=''.join(f'<a class="clip" data-event="play_link" rel="noreferrer" href="{v["url"]}"><span>▶</span><strong>{escape(v["title"])}</strong> Watch on Instagram ↗</a>' for v in a['videos'])
     if clips:clips='<h2>Watch the reels.</h2>'+clips
     mailk=APP_MAIL.get(k,'support@sorunio.com')
-    gallery='<h2>See it in action.</h2><div class="gallery">'+screens+'</div>' if screens else '<h2>How it works.</h2>'
+    gallery=gallery_heading+'<div class="gallery">'+screens+'</div>' if screens else '<h2>How it works.</h2>'
     page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small>{gallery}<ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support/">{name} Support ↗</a><p><a href="@{k}/privacy/">Privacy Policy</a> · <a href="mailto:{mailk}">Contact support</a></p>{social}</section>',a)
 def info(path,title,body):
     page(path,title,title+' for SORUNIO apps and services.',f'<div class="prose">{body}</div>')
