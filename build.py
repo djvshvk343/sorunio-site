@@ -22,6 +22,8 @@ else:
             shutil.copy2(f,out/"studio"/f.name)
 apps=sorted([a for a in json.load(open('catalog.json')) if a['published']],key=lambda a:a['order'])
 base='https://www.sorunio.com/'
+# Apps with their own public inquiry inbox (see the SORUNIO mail ledger).
+APP_MAIL={'parkinglive':'parkinglive@sorunio.com'}
 pages=[]
 brand='<a class="brand" href="@index.html"><span>●</span> SORUNIO</a>'
 nav='<a href="@index.html#apps">Apps</a><a href="@index.html#about">About</a><a href="@support.html">Support</a><a class="contact" href="@contact.html">Contact <span>↗</span></a>'
@@ -76,8 +78,9 @@ for a in apps:
     if social:social="<h2>Let's stay connected.</h2><p>Follow us for fresh ideas, new apps and more.</p>"+social
     clips=''.join(f'<a class="clip" data-event="play_link" rel="noreferrer" href="{v["url"]}"><span>▶</span><strong>{escape(v["title"])}</strong> Watch on Instagram ↗</a>' for v in a['videos'])
     if clips:clips='<h2>Watch the reels.</h2>'+clips
+    mailk=APP_MAIL.get(k,'support@sorunio.com')
     gallery='<h2>See it in action.</h2><div class="gallery">'+screens+'</div>' if screens else '<h2>How it works.</h2>'
-    page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small>{gallery}<ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support/">{name} Support ↗</a><p><a href="@{k}/privacy/">Privacy Policy</a> · <a href="mailto:support@sorunio.com">Contact support</a></p>{social}</section>',a)
+    page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small>{gallery}<ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support/">{name} Support ↗</a><p><a href="@{k}/privacy/">Privacy Policy</a> · <a href="mailto:{mailk}">Contact support</a></p>{social}</section>',a)
 def info(path,title,body):
     page(path,title,title+' for SORUNIO apps and services.',f'<div class="prose">{body}</div>')
 help='<h1>PhotoSSD Support</h1><h2>Can’t find your library?</h2><p>Check that your SSD appears in Files. Choose the .photoslibrary package on the drive. If the drive keeps disconnecting, check the cable and power supply.</p><a href="@guides/index.html">PhotoSSD guides ↗</a><p><a href="@contact.html">Contact support</a> · <a href="@privacy.html">Privacy Policy</a></p>'
@@ -91,7 +94,8 @@ for slug,label,guide,notice in [
     ('photossd','PhotoSSD',help.split('<p><a href="@contact.html">')[0],Path('photo-policy.html').read_text().replace('href="support.html"','href="@photossd/support/"')),
     ('parkinglive','Parking Live',Path('parking-support.html').read_text(),Path('parking-policy.html').read_text())
 ]:
-    home=f'<p><a href="@{slug}/">{label}</a> · <a href="mailto:support@sorunio.com">Email support</a></p>'
+    mail=APP_MAIL.get(slug,'support@sorunio.com')
+    home=f'<p><a href="@{slug}/">{label}</a> · <a href="mailto:{mail}">Email support</a></p>'
     info(slug+'/support/index.html',label+' Support',guide+f'<p><a href="@{slug}/privacy/">Privacy Policy</a></p>'+home)
     info(slug+'/privacy/index.html',label+' Privacy Policy',notice+home)
 info('terms.html' ,'Terms of Use','<h1>Terms of Use</h1><p>Use this site to explore our apps and get support. Please ask before reusing our artwork or brand assets.</p><p>Check each App Store listing for availability, compatibility and applicable license terms. External services have their own terms.</p><a href="@contact.html">Questions? Contact us.</a>')

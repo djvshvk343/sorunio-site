@@ -30,4 +30,5 @@ print('Site payload',sum(p.stat().st_size for p in (root/'studio').iterdir()))
 
 for p in root.rglob('*.html'):
     assert not re.search('[ぁ-ヿ一-鿿]',p.read_text()),p
-    assert set(re.findall(r"[\w.+-]+@[\w.-]+\.[a-z]+",p.read_text(),re.I)) <= {"support@sorunio.com"},p
+    allowed={"support@sorunio.com"}|({"parkinglive@sorunio.com"} if p.relative_to(root).parts[0]=="parkinglive" else set())
+    assert set(re.findall(r"[\w.+-]+@[\w.-]+\.[a-z]+",p.read_text(),re.I)) <= allowed,p
