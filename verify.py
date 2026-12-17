@@ -1,5 +1,6 @@
 from pathlib import Path
 import re,json,base64,mimetypes
+from urllib.parse import urlsplit,unquote
 root=Path('_site')
 files=[p for p in root.rglob('*.html') if p.relative_to(root).as_posix() in ['index.html','support.html','privacy.html','terms.html','contact.html','404.html','photossd/index.html','mukario/index.html','photossd/support.html','mukario/support.html']]
 for app in json.loads(Path("catalog.json").read_text()):
@@ -21,7 +22,7 @@ for p in files:
  json.loads(s.split('application/ld+json">')[1].split('</script>')[0])
  for link in re.findall('(?:href|src)="([^"]+)"',s):
   if link.startswith(('https:', 'mailto:','#')):continue
-  target=link.split('#')[0]
+  target=unquote(urlsplit(link).path)
   file=(root/target[1:] if target.startswith('/') else p.parent/target)
   if file.is_dir():file=file/"index.html"
   assert file.is_file(),(p,file)
