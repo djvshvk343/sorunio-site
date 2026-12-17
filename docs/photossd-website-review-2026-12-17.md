@@ -36,4 +36,8 @@
 
 ## Publication
 
-Prepared for review on a separate branch. Main is unchanged; the revised website is not deployed. Prior PhotoSSD standing instructions record an earlier publication rejection requiring explicit website-publication approval. Request that approval only after the concrete diff and checks are ready. Do not release the app or alter pricing to resolve access or availability questions.
+The user explicitly approved production publication in chat. Commit 7ce8ad1 was fast-forwarded to main; GitHub Actions build and checks passed. Official product and support pages returned the new content. Browser reload confirmed the 1.3 headings and loaded images at 390px with no horizontal overflow.
+
+A returning browser initially retained the old stylesheet. Added a content hash to generated studio stylesheet URLs to invalidate that cache reliably. This follow-up is verified with the same build and local-link checks before publication. The original review-branch PR could not be created because the GitHub connector returned 403; the approved update was pushed normally to main instead. No forced push or history rewrite was used.
+
+Deployment run: https://github.com/djvshvk343/sorunio-site/actions/runs/49997715787

@@ -1,5 +1,5 @@
 from pathlib import Path
-import json, shutil, re
+import json, shutil, re, hashlib
 from html import escape
 out=Path('_site')
 out.mkdir(exist_ok=True)
@@ -31,6 +31,7 @@ apps=sorted([a for a in json.load(open('catalog.json')) if a['published']],key=l
 base='https://www.sorunio.com/'
 # Apps with their own public inquiry inbox (see the SORUNIO mail ledger).
 APP_MAIL={'parkinglive':'parkinglive@sorunio.com'}
+css_version=hashlib.sha256((out/'studio/main.css').read_bytes()).hexdigest()[:12]
 pages=[]
 brand='<a class="brand" href="@index.html"><span>●</span> SORUNIO</a>'
 nav='<a href="@index.html#apps">Apps</a><a href="@index.html#about">About</a><a href="@support.html">Support</a><a class="contact" href="@contact.html">Contact <span>↗</span></a>'
@@ -42,7 +43,7 @@ def page(path,title,desc,body,a=None):
         meta.update({'@type':'MobileApplication','name':a['name'],'operatingSystem':'iOS, iPadOS','applicationCategory':a['category']+'Application'})
         if a['store']:meta['downloadUrl']=a['store']
         if a['id']=='photossd':meta.update({'softwareVersion':'1.3','operatingSystem':'iOS 17.0+, iPadOS 17.0+','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'featureList':['Back up device photos and videos to SSD','Repeat backups for new or changed items','Browse SSD folders and read-only Mac Photos libraries','Recover eligible deleted items for up to 30 days']})
-    html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="google-site-verification" content="eNs2dbOOphXWMgevdtfa7IP_ntMHbtro7x7PGZ-wGJ4"><title>{title} | SORUNIO</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title} | SORUNIO"><meta property="og:description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}studio/{'photossd.webp' if a and a['id']=='photossd' else (a['id'] if a else 'studio')+'.jpg'}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="@studio/dot.svg"><link rel="stylesheet" href="@studio/main.css"><script type="application/ld+json">{json.dumps(meta)}</script><script defer src="@studio/ui.js"></script></head>
+    html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="google-site-verification" content="eNs2dbOOphXWMgevdtfa7IP_ntMHbtro7x7PGZ-wGJ4"><title>{title} | SORUNIO</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title} | SORUNIO"><meta property="og:description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}studio/{'photossd.webp' if a and a['id']=='photossd' else (a['id'] if a else 'studio')+'.jpg'}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="@studio/dot.svg"><link rel="stylesheet" href="@studio/main.css?v={css_version}"><script type="application/ld+json">{json.dumps(meta)}</script><script defer src="@studio/ui.js"></script></head>
 <body data-app="{a['id'] if a else 'studio'}"><a class="skip" href="#main">Skip to content</a><header>{brand}<button aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu">{nav}</nav></header><main id="main">{body}</main>
 <footer>{brand}<nav>{nav}<a href="@privacy.html">Privacy Policy</a><a href="@terms.html">Terms of Use</a></nav><small>Copyright © 2026 SORUNIO</small></footer></body></html>"""
     # Use app-specific support and privacy links throughout product navigation.
