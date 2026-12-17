@@ -17,7 +17,7 @@ if legacy.is_dir():
 if Path("assets").is_dir():
     shutil.copytree("assets",out/"studio",dirs_exist_ok=True)
 else:
-    for ext in ("webp","svg","css","js","jpg"):
+    for ext in ("webp","svg","css","js","jpg","png"):
         for f in Path(".").glob("*."+ext):
             shutil.copy2(f,out/"studio"/f.name)
 apps=sorted([a for a in json.load(open('catalog.json')) if a['published']],key=lambda a:a['order'])
@@ -29,7 +29,9 @@ def page(path,title,desc,body,a=None):
     pages.append(path)
     url=base+path.replace('index.html','')
     meta={'@context':'https://schema.org','@type':'WebPage','name':title,'url':url,'description':desc,'inLanguage':'en'}
-    if a:meta.update({'@type':'MobileApplication','name':a['name'],'operatingSystem':'iOS, iPadOS','downloadUrl':a['store'],'applicationCategory':a['category']+'Application'})
+    if a:
+        meta.update({'@type':'MobileApplication','name':a['name'],'operatingSystem':'iOS, iPadOS','applicationCategory':a['category']+'Application'})
+        if a['store']:meta['downloadUrl']=a['store']
     html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="google-site-verification" content="eNs2dbOOphXWMgevdtfa7IP_ntMHbtro7x7PGZ-wGJ4"><title>{title} | SORUNIO</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title} | SORUNIO"><meta property="og:description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}studio/{a['id'] if a else 'studio'}.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="@studio/dot.svg"><link rel="stylesheet" href="@studio/main.css"><script type="application/ld+json">{json.dumps(meta)}</script><script defer src="@studio/ui.js"></script></head>
 <body data-app="{a['id'] if a else 'studio'}"><a class="skip" href="#main">Skip to content</a><header>{brand}<button aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu">{nav}</nav></header><main id="main">{body}</main>
 <footer>{brand}<nav>{nav}<a href="@privacy.html">Privacy Policy</a><a href="@terms.html">Terms of Use</a></nav><small>Copyright © 2026 SORUNIO</small></footer></body></html>"""
@@ -42,10 +44,11 @@ def page(path,title,desc,body,a=None):
     target.parent.mkdir(exist_ok=True,parents=True)
     target.write_text(html.replace('="@','="'+'../'*path.count('/')))
 def img(k,alt='',cls=''):
-    return f'<img class="{cls}" src="@studio/{k}.webp" alt="{alt}" loading="lazy">'
+    ext='png' if Path(k+'.png').exists() and not Path(k+'.webp').exists() else 'webp'
+    return f'<img class="{cls}" src="@studio/{k}.{ext}" alt="{alt}" loading="lazy">'
 def campaign(a,detail=False):
     k=a['id']; name=a['name']; tag='h1' if detail else 'h2'
-    phone=img(a['screens'][0],name+' on iPhone','phone')
+    phone=img(a['screens'][0],name+' on iPhone','phone') if a['screens'] else ''
     if a['art']=='drive':
         art=img('tablet','PhotoSSD on iPad','pad')+phone+'<div class="ssd">SSD</div>'
     elif a['art']=='fun':
@@ -53,12 +56,13 @@ def campaign(a,detail=False):
     else:art=img(a['art'],name,'custom')
     action='' if detail else f'<a class="cta" href="@{k}/">Discover {name} <span>↗</span></a>'
     store=f'<a class="store" data-event="store" data-id="{k}" href="{a["store"]}"><img referrerpolicy="no-referrer" loading="lazy" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store"></a>'
+    if not a['store']:store='<span class="store">Coming soon to the App Store</span>'
     headline=a['headline'].replace('|','<br>')
     return f"""<section style="--paper:{a['color']}" class="campaign {a['art']}"><div><div class="identity">{img(a['icon'])}<div>{name}<small>{a['category']}</small></div></div><{tag}>{headline}</{tag}><p>{a['copy']}</p><div class="actions">{action}{store}</div></div><div class="art">{art}</div></section>"""
 hero="""<section class="hero"><div><small><i></i>Independent Digital Studio</small><h1>CREATE.<br><em>EXPLORE.</em></h1><p>Ideas that make everyday life better.</p><a class="cta" href="#apps">Explore Our Apps <span>↓</span></a></div><img src="@studio/orbit.svg" width="660" height="600" alt="A smiling blue planet in orange sneakers waving as it runs"></section>"""
 band='<div id="apps"><b>Our apps</b><span>✳</span> '+ ' <span>✳</span> '.join(f'<a href="@{a["id"]}/">{a["name"]} ↗</a>' for a in apps)+'</div>'
 about="""<section id="about"><small>About us</small><h2>Imagination meets<br>technology<span>.</span></h2><p>We create digital experiences that bring fresh ideas, creativity, and enjoyment to everyday life.</p><a class="cta" href="@contact.html">Contact us ↗</a></section>"""
-page('index.html','Create. Explore.','Independent digital studio. Discover PhotoSSD and MUKARIO for iPhone and iPad.',hero+band+''.join(map(campaign,apps))+about)
+page('index.html','Create. Explore.','Independent digital studio. Discover PhotoSSD, MUKARIO and Parking Live for iPhone and iPad.',hero+band+''.join(map(campaign,apps))+about)
 icons={'YouTube':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12z"/></svg>','Instagram':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/></svg>','X':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'}
 for a in apps:
     name=a['name']; k=a['id']
@@ -72,7 +76,8 @@ for a in apps:
     if social:social="<h2>Let's stay connected.</h2><p>Follow us for fresh ideas, new apps and more.</p>"+social
     clips=''.join(f'<a class="clip" data-event="play_link" rel="noreferrer" href="{v["url"]}"><span>▶</span><strong>{escape(v["title"])}</strong> Watch on Instagram ↗</a>' for v in a['videos'])
     if clips:clips='<h2>Watch the reels.</h2>'+clips
-    page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small><h2>See it in action.</h2><div class="gallery">{screens}</div><ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support/">{name} Support ↗</a><p><a href="@{k}/privacy/">Privacy Policy</a> · <a href="mailto:support@sorunio.com">Contact support</a></p>{social}</section>',a)
+    gallery='<h2>See it in action.</h2><div class="gallery">'+screens+'</div>' if screens else '<h2>How it works.</h2>'
+    page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small>{gallery}<ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support/">{name} Support ↗</a><p><a href="@{k}/privacy/">Privacy Policy</a> · <a href="mailto:support@sorunio.com">Contact support</a></p>{social}</section>',a)
 def info(path,title,body):
     page(path,title,title+' for SORUNIO apps and services.',f'<div class="prose">{body}</div>')
 help='<h1>PhotoSSD Support</h1><h2>Can’t find your library?</h2><p>Check that your SSD appears in Files. Choose the .photoslibrary package on the drive. If the drive keeps disconnecting, check the cable and power supply.</p><a href="@guides/index.html">PhotoSSD guides ↗</a><p><a href="@contact.html">Contact support</a> · <a href="@privacy.html">Privacy Policy</a></p>'
@@ -83,7 +88,8 @@ info('privacy.html','Privacy Policy',Path('photo-policy.html').read_text().repla
 game,policy=Path('game-support.html').read_text().split('<h2 id="privacy">Privacy Policy</h2>')
 for slug,label,guide,notice in [
     ('mukario','MUKARIO',game,'<h1>MUKARIO Privacy Policy</h1>'+policy),
-    ('photossd','PhotoSSD',help.split('<p><a href="@contact.html">')[0],Path('photo-policy.html').read_text().replace('href="support.html"','href="@photossd/support/"'))
+    ('photossd','PhotoSSD',help.split('<p><a href="@contact.html">')[0],Path('photo-policy.html').read_text().replace('href="support.html"','href="@photossd/support/"')),
+    ('parkinglive','Parking Live',Path('parking-support.html').read_text(),Path('parking-policy.html').read_text())
 ]:
     home=f'<p><a href="@{slug}/">{label}</a> · <a href="mailto:support@sorunio.com">Email support</a></p>'
     info(slug+'/support/index.html',label+' Support',guide+f'<p><a href="@{slug}/privacy/">Privacy Policy</a></p>'+home)

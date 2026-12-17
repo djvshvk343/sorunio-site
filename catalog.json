@@ -68,5 +68,26 @@
         "title": "Turn Stress into Laughter!"
       }
     ]
+  },
+  {
+    "name": "Parking Live",
+    "id": "parkinglive",
+    "published": true,
+    "order": 3,
+    "color": "#DDEBFF",
+    "category": "Navigation",
+    "headline": "Park Smarter|in Tokyo.",
+    "copy": "Find parking-meter road segments across Tokyo, see when you can park and spot nearby no-parking zones on the map. Set a timer before your time runs out.",
+    "store": "",
+    "icon": "parkinglive",
+    "art": "parkinglive-art",
+    "screens": [],
+    "points": [
+      "Search by start time and length of stay to see segments that fit.",
+      "Check nearby no-parking and no-stopping lines on the map.",
+      "Start the parking timer and get a reminder before time is up."
+    ],
+    "social": {},
+    "videos": []
   }
 ]
