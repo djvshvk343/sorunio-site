@@ -78,10 +78,15 @@ about="""<section id="about"><small>About us</small><h2>Imagination meets<br>tec
 page('index.html','Create. Explore.','Independent digital studio. Discover PhotoSSD, MUKARIO and Parking Live for iPhone and iPad.',hero+band+''.join(map(campaign,apps))+about)
 icons={'YouTube':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12z"/></svg>','Instagram':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/></svg>','X':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'}
 icons['TikTok']='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.6 1h-3.7v15.1a3.2 3.2 0 1 1-2.8-3.2V9.1a7 7 0 1 0 6.5 7V8.4a9 9 0 0 0 5.4 1.8V6.5A5.4 5.4 0 0 1 16.6 1Z"/></svg>'
+def social_buttons(a):
+    social=''.join(f'<a class="contact" data-event="social" href="{v}" rel="noopener noreferrer">{icons.get(n,"")}{n} ↗</a>' for n,v in a['social'].items())
+    if social:social="<h2>Let's stay connected.</h2><p>Follow us for fresh ideas, new apps and more.</p>"+social
+    return social
+
 for a in apps:
     name=a['name']; k=a['id']
     if k == 'photossd':
-        page(k+'/index.html',name,a['copy'],campaign(a,True)+Path('photossd-content.html').read_text(),a)
+        page(k+'/index.html',name,a['copy'],campaign(a,True)+Path('photossd-content.html').read_text()+'<section class="details photo-details">'+social_buttons(a)+'</section>',a)
         continue
     steps=''.join(f'<li>{x}</li>' for x in a['points'])
     if k == 'mukario':
@@ -92,8 +97,7 @@ for a in apps:
     else:
         screens=''.join(img(x,name+' on '+device) for x,device in zip(a['screens'],['iPhone','iPad']))
     gallery_heading = '<h2>Plan your next stop.</h2><p>Concept illustration. App screenshots are coming soon.</p>' if k == 'parkinglive' else '<h2>See it in action.</h2>'
-    social=''.join(f'<a class="contact" data-event="social" href="{v}" rel="noopener noreferrer">{icons.get(n,"")}{n} ↗</a>' for n,v in a['social'].items())
-    if social:social="<h2>Let's stay connected.</h2><p>Follow us for fresh ideas, new apps and more.</p>"+social
+    social=social_buttons(a)
     clips=''.join(f'<a class="clip" data-event="play_link" rel="noreferrer" href="{v["url"]}"><span>▶</span><strong>{escape(v["title"])}</strong> Watch on Instagram ↗</a>' for v in a['videos'])
     if clips:clips='<h2>Watch the reels.</h2>'+clips
     mailk=APP_MAIL.get(k,'support@sorunio.com')
