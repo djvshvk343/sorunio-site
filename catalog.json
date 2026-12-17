@@ -7,19 +7,12 @@
     "color": "#D9E9FF",
     "category": "Photography",
     "headline": "Your Memories.|Your Freedom.",
-    "copy": "Open your Mac Photos library straight from an external SSD. Browse photos and videos on iPhone or iPad without copying the entire library.",
+    "copy": "Back up iPhone and iPad photos and videos to an external SSD. Browse your backups, normal folders and read-only Mac Photos libraries.",
     "store": "https://apps.apple.com/app/id6810257487",
     "icon": "photossd",
     "art": "drive",
-    "screens": [
-      "phone",
-      "tablet"
-    ],
-    "points": [
-      "Connect a compatible SSD with your Apple Photos library.",
-      "Choose the library in Files and browse by media type.",
-      "Open a favorite full screen or save a copy to Photos."
-    ],
+    "screens": [],
+    "points": [],
     "social": {
       "Instagram": "https://www.instagram.com/photossd_app/",
       "X": "https://x.com/photossd_app",

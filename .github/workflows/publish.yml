@@ -21,7 +21,7 @@ jobs:
           ref: a918fb76d54c556f6561566295c9cd9ece3ac215
           path: photossd-support
           persist-credentials: false
-      - run: python3 build.py && python3 verify.py
+      - run: python3 build.py && python3 verify.py && python3 check_photossd.py
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site

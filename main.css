@@ -18,3 +18,8 @@ h1,h2{margin:.27em 0;font:bold 5.95vw/.94 'Helvetica Neue',Arial,sans-serif;lett
 .parking .art:before{background:var(--lime)}
 .gallery img[src$="parking-map.svg"]{max-width:100%;object-fit:contain;border-radius:0}
 @media(max-width:760px){#apps{flex-wrap:wrap;gap:12px;justify-content:center}#apps b{flex-basis:100%;text-align:center}.store-pending{min-height:44px;font-size:14px}}
+
+/* PhotoSSD 1.3: retain studio colors and typography, with readable product detail. */
+.photo-flow{width:100%;height:100%;object-fit:contain;inset:0}.drive .art:before{display:none}
+.photo-details{padding-block:55px;border-bottom:1px solid #17171728;scroll-margin-top:20px}.photo-details h2{font-size:clamp(32px,4.8vw,64px);line-height:1.05}.photo-details h3{font-size:25px;letter-spacing:-.035em;line-height:1.2}.photo-details p,.photo-details li{font-size:18px;line-height:1.6;max-width:65ch}.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px 5vw;margin-top:30px}.feature-grid article{min-width:0}.photo-details .workflow{display:block;padding-left:1.4em;margin:1.4em 0}.photo-details ul{padding-left:1.4em}.photo-details li{margin-bottom:1em}.photo-details .caption{font-size:14px;color:#555}.photo-details details{border-bottom:1px solid #17171740;padding:22px 0}.photo-details summary{font-size:21px;font-weight:bold;cursor:pointer;line-height:1.4}.photo-details p a:not(.cta){text-decoration:underline;text-underline-offset:4px}.photo-details .cta{margin-top:10px}
+@media(max-width:760px){.feature-grid{grid-template-columns:1fr;gap:14px}.photo-details{padding-block:36px}.photo-details h2{font-size:36px}.photo-details summary{font-size:19px}.photo-details .cta{max-width:100%}}

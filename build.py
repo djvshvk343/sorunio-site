@@ -13,6 +13,13 @@ if legacy.is_dir():
         for f in (out/locale).rglob("*.html"):
             dest="/"+str(f.relative_to(out/locale))
             f.write_text(f'<!doctype html><html lang="en"><meta charset="utf-8"><title>SORUNIO</title><meta http-equiv="refresh" content="0;url={dest}"><a href="{dest}">Continue to SORUNIO</a></html>')
+# Keep inherited Mac-library guides accurate for the expanded 1.3 workflow.
+for f in (out/'guides').rglob('*.html'):
+    text=f.read_text().replace('Reviewed 29 October 2026', 'Reviewed 17 December 2026').replace('"dateModified": "2026-10-29"', '"dateModified": "2026-12-17"')
+    text=text.replace('PhotoSSD’s published workflow is for the Mac library package.', 'This guide covers Mac library viewing. PhotoSSD 1.3 also backs up device photos and browses normal SSD folders; see the <a href="/photossd/#how">current setup instructions</a>.')
+    text=text.replace('Open PhotoSSD and use the library selection control.', 'Open PhotoSSD, grant access to the SSD, and choose View Photos and Videos.')
+    text=text.replace('features, screenshots and current App Store listing', 'features, setup instructions and current App Store listing')
+    f.write_text(text)
 (out/"studio").mkdir(exist_ok=True)
 if Path("assets").is_dir():
     shutil.copytree("assets",out/"studio",dirs_exist_ok=True)
@@ -34,7 +41,8 @@ def page(path,title,desc,body,a=None):
     if a:
         meta.update({'@type':'MobileApplication','name':a['name'],'operatingSystem':'iOS, iPadOS','applicationCategory':a['category']+'Application'})
         if a['store']:meta['downloadUrl']=a['store']
-    html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="google-site-verification" content="eNs2dbOOphXWMgevdtfa7IP_ntMHbtro7x7PGZ-wGJ4"><title>{title} | SORUNIO</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title} | SORUNIO"><meta property="og:description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}studio/{a['id'] if a else 'studio'}.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="@studio/dot.svg"><link rel="stylesheet" href="@studio/main.css"><script type="application/ld+json">{json.dumps(meta)}</script><script defer src="@studio/ui.js"></script></head>
+        if a['id']=='photossd':meta.update({'softwareVersion':'1.3','operatingSystem':'iOS 17.0+, iPadOS 17.0+','offers':{'@type':'Offer','price':'0','priceCurrency':'USD'},'featureList':['Back up device photos and videos to SSD','Repeat backups for new or changed items','Browse SSD folders and read-only Mac Photos libraries','Recover eligible deleted items for up to 30 days']})
+    html=f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="google-site-verification" content="eNs2dbOOphXWMgevdtfa7IP_ntMHbtro7x7PGZ-wGJ4"><title>{title} | SORUNIO</title><meta name="description" content="{escape(desc)}"><link rel="canonical" href="{url}"><meta property="og:title" content="{title} | SORUNIO"><meta property="og:description" content="{escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}"><meta property="og:image" content="{base}studio/{'photossd.webp' if a and a['id']=='photossd' else (a['id'] if a else 'studio')+'.jpg'}"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="@studio/dot.svg"><link rel="stylesheet" href="@studio/main.css"><script type="application/ld+json">{json.dumps(meta)}</script><script defer src="@studio/ui.js"></script></head>
 <body data-app="{a['id'] if a else 'studio'}"><a class="skip" href="#main">Skip to content</a><header>{brand}<button aria-expanded="false" aria-controls="menu">Menu</button><nav id="menu">{nav}</nav></header><main id="main">{body}</main>
 <footer>{brand}<nav>{nav}<a href="@privacy.html">Privacy Policy</a><a href="@terms.html">Terms of Use</a></nav><small>Copyright © 2026 SORUNIO</small></footer></body></html>"""
     # Use app-specific support and privacy links throughout product navigation.
@@ -52,7 +60,7 @@ def campaign(a,detail=False):
     k=a['id']; name=a['name']; tag='h1' if detail else 'h2'
     phone=img(a['screens'][0],name+' on iPhone','phone') if a['screens'] else ''
     if a['art']=='drive':
-        art=img('tablet','PhotoSSD on iPad','pad')+phone+'<div class="ssd">SSD</div>'
+        art='<img class="photo-flow" src="@studio/photossd-flow.svg" alt="Workflow illustration: back up originals from iPhone or iPad to SSD, then browse backups, folders and read-only Mac libraries; not an app screenshot">'
     elif a['art']=='fun':
         art=phone+img('boss','The boss','boss')+img('laugh','A laughing character','laugh')
     elif a['art']=='parking':
@@ -70,6 +78,9 @@ page('index.html','Create. Explore.','Independent digital studio. Discover Photo
 icons={'YouTube':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.5 5.8a3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1c.5-1.9.5-5.8.5-5.8s0-3.9-.5-5.8ZM9.6 15.6V8.4L15.8 12z"/></svg>','Instagram':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="5"/><circle cx="18" cy="6" r=".5"/></svg>','X':'<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'}
 for a in apps:
     name=a['name']; k=a['id']
+    if k == 'photossd':
+        page(k+'/index.html',name,a['copy'],campaign(a,True)+Path('photossd-content.html').read_text(),a)
+        continue
     steps=''.join(f'<li>{x}</li>' for x in a['points'])
     if k == 'mukario':
         screens = ('<img src="@studio/mukario-rooftop.jpg" alt="MUKARIO on iPhone: Fizz laughing on the rooftop" loading="lazy">'
@@ -88,7 +99,7 @@ for a in apps:
     page(k+'/index.html',name,a['copy'],campaign(a,True)+f'<section class="details"><small>{name} / iPhone &amp; iPad</small>{gallery}<ol>{steps}</ol>{clips}<a class="cta" href="@{k}/support/">{name} Support ↗</a><p><a href="@{k}/privacy/">Privacy Policy</a> · <a href="mailto:{mailk}">Contact support</a></p>{social}</section>',a)
 def info(path,title,body):
     page(path,title,title+' for SORUNIO apps and services.',f'<div class="prose">{body}</div>')
-help='<h1>PhotoSSD Support</h1><h2>Can’t find your library?</h2><p>Check that your SSD appears in Files. Choose the .photoslibrary package on the drive. If the drive keeps disconnecting, check the cable and power supply.</p><a href="@guides/index.html">PhotoSSD guides ↗</a><p><a href="@contact.html">Contact support</a> · <a href="@privacy.html">Privacy Policy</a></p>'
+help=Path('photossd-support-content.html').read_text()
 info('photossd/support.html','PhotoSSD Support',help)
 info('support.html','Support','<h1>App support</h1>'+''.join(f'<p><a href="@{a["id"]}/support/">{a["name"]} Support ↗</a></p>' for a in apps)+'<p><a href="@contact.html">Contact us</a></p>')
 info('mukario/support.html','MUKARIO Support',Path('game-support.html').read_text())
@@ -96,7 +107,7 @@ info('privacy.html','Privacy Policy',Path('photo-policy.html').read_text().repla
 game,policy=Path('game-support.html').read_text().split('<h2 id="privacy">Privacy Policy</h2>')
 for slug,label,guide,notice in [
     ('mukario','MUKARIO',game,'<h1>MUKARIO Privacy Policy</h1>'+policy),
-    ('photossd','PhotoSSD',help.split('<p><a href="@contact.html">')[0],Path('photo-policy.html').read_text().replace('href="support.html"','href="@photossd/support/"')),
+    ('photossd','PhotoSSD',help,Path('photo-policy.html').read_text().replace('href="support.html"','href="@photossd/support/"')),
     ('parkinglive','Parking Live',Path('parking-support.html').read_text(),Path('parking-policy.html').read_text())
 ]:
     mail=APP_MAIL.get(slug,'support@sorunio.com')
