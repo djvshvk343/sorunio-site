@@ -65,7 +65,7 @@ def campaign(a,detail=False):
     elif a['art']=='fun':
         art=phone+img('boss','The boss','boss')+img('laugh','A laughing character','laugh')
     elif a['art']=='parking':
-        art='<img class="parking-map" src="@studio/parking-map.svg" alt="Illustrated Tokyo street map with parking pins and restriction lines; not an app screenshot">'+img(a['icon'],'Parking Live app icon','parking-icon')
+        art=img('parking-screen-map','Parking Live on iPhone: map of central Tokyo with parking-meter segments','phone')+img('parking-screen-price','Parking Live on iPhone: fee and time limit for a parking segment','phone')+img(a['icon'],'Parking Live app icon','parking-icon')
     else:art=img(a['art'],name,'custom')
     action='' if detail else f'<a class="cta" href="@{k}/">Discover {name} <span>↗</span></a>'
     store=f'<a class="store" data-event="store" data-id="{k}" href="{a["store"]}"><img referrerpolicy="no-referrer" loading="lazy" src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store"></a>'
@@ -94,10 +94,10 @@ for a in apps:
         screens = ('<img src="@studio/mukario-rooftop.jpg" alt="MUKARIO on iPhone: Fizz laughing on the rooftop" loading="lazy">'
                    '<img src="@studio/mukario-gym.jpg" alt="MUKARIO on iPad: Sunny in the gym" loading="lazy">')
     elif k == 'parkinglive':
-        screens='<img src="@studio/parking-map.svg" alt="Concept illustration of parking pins and restriction lines; not an app screenshot" loading="lazy">'
+        screens=img('parking-screen-map','Parking Live on iPhone: map of central Tokyo with parking-meter segments')+img('parking-screen-price','Parking Live on iPhone: fee and time limit for a parking segment')
     else:
         screens=''.join(img(x,name+' on '+device) for x,device in zip(a['screens'],['iPhone','iPad']))
-    gallery_heading = '<h2>Plan your next stop.</h2><p>Concept illustration. App screenshots are coming soon.</p>' if k == 'parkinglive' else '<h2>See it in action.</h2>'
+    gallery_heading = '<h2>See it in action.</h2>'
     social=social_buttons(a)
     clips=''.join(f'<a class="clip" data-event="play_link" rel="noreferrer" href="{v["url"]}"><span>▶</span><strong>{escape(v["title"])}</strong> Watch on Instagram ↗</a>' for v in a['videos'])
     if clips:clips='<h2>Watch the reels.</h2>'+clips
